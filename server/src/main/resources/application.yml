@@ -1,0 +1,258 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+  error:
+    include-stacktrace: never
+    include-message: always
+
+# ═══════════════════════════════════════════════════════════
+#  Application Metadata
+# ═══════════════════════════════════════════════════════════
+spring:
+  application:
+    name: hiresignal-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  # ── Jackson ──
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    time-zone: UTC
+
+  # ── Data Source ──
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:hiresignal}
+    username: ${DB_USERNAME:hiresignal}
+    password: ${DB_PASSWORD:hiresignal}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: HireSignalHikariPool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 20000
+      validation-timeout: 5000
+      auto-commit: false
+
+  # ── JPA / Hibernate ──
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 25
+          order_inserts: true
+          order_updates: true
+        connection:
+          provider_disables_autocommit: true
+
+  # ── Flyway ──
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    out-of-order: false
+    clean-disabled: true
+
+  # ── Redis ──
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 1
+          max-wait: 1000ms
+
+  # ── Cache ──
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000  # 10 minutes default TTL
+
+  # ── Servlet Multipart ──
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 25MB
+
+# ═══════════════════════════════════════════════════════════
+#  Management / Actuator
+# ═══════════════════════════════════════════════════════════
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: HireSignal Backend
+    description: AI-Powered Trust Intelligence Hiring Platform
+    version: 1.0.0
+
+# ═══════════════════════════════════════════════════════════
+#  OpenAPI / Swagger
+# ═══════════════════════════════════════════════════════════
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+  default-produces-media-type: application/json
+
+# ═══════════════════════════════════════════════════════════
+#  HireSignal Custom Properties
+# ═══════════════════════════════════════════════════════════
+hiresignal:
+
+  # ── JWT ──
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-must-be-at-least-512-bits-long}
+    access-token-expiry-ms: ${JWT_ACCESS_EXPIRY_MS:900000}        # 15 minutes
+    refresh-token-expiry-ms: ${JWT_REFRESH_EXPIRY_MS:604800000}   # 7 days
+    issuer: hiresignal.com
+
+  # ── Cloudinary ──
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+    secure: true
+
+  # ── AI Service ──
+  ai:
+    provider: ${AI_PROVIDER:openai}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      model: ${OPENAI_MODEL:gpt-4o}
+      timeout-seconds: 60
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      base-url: ${ANTHROPIC_BASE_URL:https://api.anthropic.com}
+      model: ${ANTHROPIC_MODEL:claude-3-5-sonnet-20241022}
+
+  # ── CORS ──
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+    max-age-seconds: 3600
+
+  # ── OAuth2 Provider Config ──
+  oauth:
+    google:
+      client-id: ${GOOGLE_OAUTH_CLIENT_ID:}
+      client-secret: ${GOOGLE_OAUTH_CLIENT_SECRET:}
+      token-uri: https://oauth2.googleapis.com/token
+      userinfo-uri: https://www.googleapis.com/oauth2/v3/userinfo
+    linkedin:
+      client-id: ${LINKEDIN_OAUTH_CLIENT_ID:}
+      client-secret: ${LINKEDIN_OAUTH_CLIENT_SECRET:}
+      token-uri: https://www.linkedin.com/oauth/v2/accessToken
+      userinfo-uri: https://api.linkedin.com/v2/userinfo
+    github:
+      client-id: ${GITHUB_OAUTH_CLIENT_ID:}
+      client-secret: ${GITHUB_OAUTH_CLIENT_SECRET:}
+      token-uri: https://github.com/login/oauth/access_token
+      userinfo-uri: https://api.github.com/user
+
+  # ── Rate Limiting ──
+  rate-limit:
+    enabled: true
+    default-requests-per-minute: 60
+    auth-requests-per-minute: 10
+
+  # ── Email ──
+  email:
+    from: ${EMAIL_FROM:noreply@hiresignal.com}
+    from-name: HireSignal
+
+# ═══════════════════════════════════════════════════════════
+#  Logging
+# ═══════════════════════════════════════════════════════════
+logging:
+  level:
+    root: INFO
+    com.hiresignal: DEBUG
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+    org.flywaydb: INFO
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/hiresignal.log
+    max-size: 100MB
+    max-history: 30
+
+---
+# ═══════════════════════════════════════════════════════════
+#  Profile: dev
+# ═══════════════════════════════════════════════════════════
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    show-sql: true
+  devtools:
+    restart:
+      enabled: true
+
+logging:
+  level:
+    com.hiresignal: DEBUG
+    org.hibernate.SQL: DEBUG
+
+---
+# ═══════════════════════════════════════════════════════════
+#  Profile: prod
+# ═══════════════════════════════════════════════════════════
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    com.hiresignal: INFO
+    org.hibernate.SQL: OFF
