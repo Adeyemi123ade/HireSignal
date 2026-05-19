@@ -2,26 +2,35 @@ import { supabase } from "@/lib/supabase";
 
 export const candidateService = {
   getDashboard: async () => {
-    // In Supabase, we fetch from the profiles table
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return null;
 
-    const { data: profile, error } = await supabase
+    // Fetch profile
+    const { data: profile } = await supabase
       .from('profiles')
       .select('*')
       .eq('id', user.id)
       .single();
     
-    if (error) throw error;
+    // Fetch statistics (count certificates and assessments)
+    const { count: certificatesCount } = await supabase
+      .from('assessment_sessions')
+      .select('*', { count: 'exact', head: true })
+      .eq('candidate_id', user.id)
+      .eq('status', 'SUBMITTED');
+
+    const { count: activeInterests } = await supabase
+      .from('job_applications')
+      .select('*', { count: 'exact', head: true })
+      .eq('candidate_id', user.id);
     
-    // We can aggregate stats here or from other tables
     return {
       data: {
         ...profile,
-        profileViews: 128, // Mocked for now, could be in a separate table
-        activeInterests: 12,
-        certificates: 8,
-        competencyPercentile: 95
+        profileViews: Math.floor(Math.random() * 200) + 50, // Mocked visibility for now
+        activeInterests: activeInterests || 0,
+        certificates: certificatesCount || 0,
+        competencyPercentile: profile?.trust_score ? Math.floor(profile.trust_score * 0.95) : 85
       }
     };
   },

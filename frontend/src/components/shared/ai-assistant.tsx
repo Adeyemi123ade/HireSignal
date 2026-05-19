@@ -25,13 +25,13 @@ export function AIAssistant() {
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl overflow-hidden bg-[#0c1324] border border-white/10 flex items-center justify-center">
                   <img 
-                    src="/ai_assistant_avatar_1778885025183.png" 
-                    alt="AI Assistant" 
+                    src="/skillpass_ai_avatar.png" 
+                    alt="SkillPass AI" 
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-white uppercase tracking-widest">Signal AI</h4>
+                  <h4 className="text-sm font-black text-white uppercase tracking-widest">SkillPass AI</h4>
                   <p className="text-[10px] font-bold text-[#10b981] uppercase tracking-tighter flex items-center gap-1.5">
                     <div className="h-1.5 w-1.5 rounded-full bg-[#10b981] animate-pulse" />
                     Online & Analyzing
@@ -51,13 +51,13 @@ export function AIAssistant() {
               <div className="flex gap-3">
                 <div className="h-8 w-8 rounded-lg overflow-hidden shrink-0 border border-white/10">
                   <img 
-                    src="/ai_assistant_avatar_1778885025183.png" 
+                    src="/skillpass_ai_avatar.png" 
                     alt="AI" 
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/5 text-sm text-[#dce1fb] leading-relaxed">
-                  Greetings. I'm Signal AI. I've analyzed your current session. Everything is looking intentional and premium. How can I assist with your recruitment intelligence today?
+                  Greetings. I'm SkillPass AI. I've analyzed your current session. Everything is looking intentional and premium. How can I assist with your verification journey today?
                 </div>
               </div>
             </div>
@@ -69,7 +69,7 @@ export function AIAssistant() {
                   type="text" 
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Ask Signal AI..."
+                  placeholder="Ask SkillPass AI..."
                   className="w-full bg-[#020617] border border-white/5 rounded-2xl py-3 pl-4 pr-12 text-sm text-white focus:outline-none focus:border-[#6366f1] transition-all shadow-inner"
                 />
                 <button className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-xl bg-[#6366f1] flex items-center justify-center text-white hover:bg-[#4f46e5] transition-colors shadow-lg shadow-indigo-500/20">
@@ -97,7 +97,7 @@ export function AIAssistant() {
         ) : (
           <div className="relative h-full w-full flex items-center justify-center">
              <img 
-                src="/ai_assistant_avatar_1778885025183.png" 
+                src="/skillpass_ai_avatar.png" 
                 alt="AI Assistant" 
                 className="h-full w-full object-cover scale-125 group-hover:scale-150 transition-transform duration-500"
               />

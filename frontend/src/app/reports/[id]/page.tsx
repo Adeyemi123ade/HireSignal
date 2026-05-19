@@ -34,7 +34,7 @@ export default function CompetencyReportPage() {
             <div className="h-10 w-10 rounded-lg bg-[#6366f1] flex items-center justify-center text-white">
               <Zap size={24} fill="currentColor" />
             </div>
-            <span className="text-xl font-bold tracking-tighter text-white">HIRESIGNAL</span>
+            <span className="text-xl font-bold tracking-tighter text-white">SkillPass</span>
           </Link>
           <div className="h-4 w-[1px] bg-white/10" />
           <nav className="hidden md:flex gap-6">
@@ -135,7 +135,7 @@ export default function CompetencyReportPage() {
                       <blockquote className="border-l-2 border-white/10 pl-8 py-2 italic text-xl text-white/60">
                         "Alex is a heavy-weight technical leader who thrives in high-complexity environments where precision and trust are paramount."
                         <footer className="mt-4 text-xs font-bold uppercase tracking-widest not-italic text-[#6366f1]">
-                          — HireSignal Core Engine V4.2
+                          — SkillPass Core Engine V4.2
                         </footer>
                       </blockquote>
                     </div>

@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HireSignal | AI-Powered Trust Intelligence",
+  title: "SkillPass | AI-Powered Trust Intelligence",
   description: "Verify professional competency and improve recruiter confidence with AI-driven hiring intelligence.",
 };
 

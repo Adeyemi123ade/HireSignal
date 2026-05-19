@@ -12,7 +12,8 @@ import {
   Save, 
   Terminal, 
   Activity,
-  Maximize2
+  Maximize2,
+  ShieldCheck
 } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -21,6 +22,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { assessmentService } from "@/services/assessment-service";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 export default function AssessmentEnginePage() {
   const { id: sessionId } = useParams();
@@ -75,7 +77,7 @@ export default function AssessmentEnginePage() {
             <div className="h-6 w-6 rounded bg-[#6366f1] flex items-center justify-center text-white">
               <Activity size={14} />
             </div>
-            <span className="text-sm font-black tracking-tighter text-white uppercase">HIRESIGNAL ENGINE</span>
+            <span className="text-sm font-black tracking-tighter text-white uppercase">SKILLPASS ENGINE</span>
           </div>
         </div>
         

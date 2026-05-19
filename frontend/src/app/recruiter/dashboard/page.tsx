@@ -65,55 +65,8 @@ export default function RecruiterDashboardPage() {
   }
 
   return (
-    <div className="flex h-screen bg-[#020617] text-[#dce1fb] font-sans overflow-hidden">
-      
-      {/* Recruiter Sidebar */}
-      <aside className="w-72 border-r border-white/5 flex flex-col bg-[#0c1324] z-40">
-        <div className="h-20 flex items-center px-8 border-b border-white/5">
-          <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-lg bg-[#6366f1] flex items-center justify-center text-white">
-              <Zap size={20} fill="currentColor" />
-            </div>
-            <span className="text-lg font-black tracking-tighter text-white">HIRESIGNAL</span>
-          </div>
-        </div>
-
-        <nav className="flex-1 px-4 py-8 space-y-2">
-          {recruiterNavItems.map((item) => (
-            <Link 
-              key={item.href} 
-              href={item.href}
-              className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all group",
-                item.href === "/recruiter/dashboard" 
-                  ? "bg-[#6366f1] text-white shadow-lg shadow-indigo-500/20" 
-                  : "text-[#94A3B8] hover:bg-white/5 hover:text-white"
-              )}
-            >
-              <item.icon size={20} />
-              <span className="text-sm font-bold">{item.label}</span>
-            </Link>
-          ))}
-        </nav>
-
-        <div className="p-6 border-t border-white/5">
-          <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/5">
-            <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-[#6366f1]/30">
-              <div className="h-full w-full bg-indigo-500 flex items-center justify-center text-white font-bold">
-                {user?.name?.[0] || "A"}
-              </div>
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-white truncate">{user?.name || "Adewale Adeyemi"}</p>
-              <p className="text-[10px] font-bold text-[#6366f1] uppercase tracking-widest">Lead Recruiter</p>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto px-10 py-8">
-        <div className="max-w-7xl mx-auto space-y-12">
+    <div className="px-4 md:px-10 py-6 md:py-8">
+        <div className="max-w-7xl mx-auto space-y-8 md:space-y-12">
           
           {/* Header & Controls */}
           <header className="flex items-center justify-between">
@@ -190,10 +143,12 @@ export default function RecruiterDashboardPage() {
                        <motion.div initial={{ width: 0 }} animate={{ width: '78%' }} className="h-full bg-white" />
                      </div>
                   </div>
-                  <Button className="w-full h-14 bg-white text-[#6366f1] hover:bg-white/90 rounded-[1.5rem] font-bold shadow-xl shadow-indigo-500/20 group">
-                    Review Top Matches
-                    <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <Link href="/recruiter/explorer">
+                    <Button className="w-full h-14 bg-white text-[#6366f1] hover:bg-white/90 rounded-[1.5rem] font-bold shadow-xl shadow-indigo-500/20 group">
+                      Review Top Matches
+                      <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
                 </div>
               </Card>
             </div>
@@ -246,8 +201,6 @@ export default function RecruiterDashboardPage() {
             </div>
           </div>
         </div>
-      </main>
-
     </div>
   );
 }

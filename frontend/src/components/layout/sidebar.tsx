@@ -14,33 +14,64 @@ import {
   ChevronRight,
   LogOut,
   Bell,
-  Search
+  Search,
+  Users,
+  Briefcase,
+  Calendar
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
 
-const navItems = [
+const candidateNavItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
   { icon: ShieldCheck, label: "Assessments", href: "/assessments" },
   { icon: Award, label: "Certificates", href: "/certificate" },
-  { icon: UserCircle, label: "Skill Passport", href: "/passport/1" },
+  { icon: UserCircle, label: "Skill Passport", href: "/passport" },
   { icon: Settings, label: "Settings", href: "/settings" },
 ];
 
-import { useAuth } from "@/hooks/use-auth";
+const recruiterNavItems = [
+  { icon: LayoutDashboard, label: "Intelligence", href: "/recruiter/dashboard" },
+  { icon: Users, label: "Talent Explorer", href: "/recruiter/explorer" },
+  { icon: Briefcase, label: "Pipelines", href: "/recruiter/pipelines" },
+  { icon: Calendar, label: "Interviews", href: "/recruiter/interviews" },
+  { icon: ShieldCheck, label: "Verifications", href: "/recruiter/dashboard" }, // Placeholder for now
+];
 
 export function Sidebar() {
   const pathname = usePathname();
-  const [isCollapsed, setIsCollapsed] = React.useState(false);
+  const [isCollapsed, setIsCollapsed] = React.useState(true); // Default to collapsed for mobile
+
+  React.useEffect(() => {
+    if (window.innerWidth >= 1024) {
+      setIsCollapsed(false);
+    }
+
+    const handleToggle = () => setIsCollapsed(prev => !prev);
+    document.addEventListener('toggle-sidebar', handleToggle);
+    return () => document.removeEventListener('toggle-sidebar', handleToggle);
+  }, []);
   const { user, logout } = useAuth();
+  const isRecruiter = user?.role === 'RECRUITER';
+  const navItems = isRecruiter ? recruiterNavItems : candidateNavItems;
 
   return (
-    <aside 
-      className={cn(
-        "relative h-screen bg-[#0c1324] border-r border-white/5 transition-all duration-300 flex flex-col z-40",
-        isCollapsed ? "w-20" : "w-72"
+    <>
+      {/* Mobile Menu Overlay */}
+      {!isCollapsed && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          onClick={() => setIsCollapsed(true)}
+        />
       )}
-    >
+
+      <aside 
+        className={cn(
+          "fixed lg:relative inset-y-0 left-0 bg-[#0c1324] border-r border-white/5 transition-all duration-300 flex flex-col z-50",
+          isCollapsed ? "-translate-x-full lg:translate-x-0 lg:w-20" : "translate-x-0 w-72"
+        )}
+      >
       {/* Sidebar Header */}
       <div className="h-20 flex items-center px-6 border-b border-white/5">
         <div className="flex items-center gap-3">
@@ -48,7 +79,7 @@ export function Sidebar() {
             <Zap size={20} fill="currentColor" />
           </div>
           {!isCollapsed && (
-            <span className="text-lg font-black tracking-tighter text-white">HIRESIGNAL</span>
+            <span className="text-lg font-black tracking-tighter text-white">SkillPass</span>
           )}
         </div>
       </div>
@@ -56,11 +87,12 @@ export function Sidebar() {
       {/* Navigation Links */}
       <nav className="flex-1 px-3 py-8 space-y-2">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const href = item.label === "Skill Passport" ? `/passport/${user?.id}` : item.href;
+          const isActive = pathname === href;
           return (
             <Link 
               key={item.href} 
-              href={item.href}
+              href={href}
               className={cn(
                 "flex items-center gap-3 px-3 py-3 rounded-xl transition-all group",
                 isActive 
@@ -107,5 +139,6 @@ export function Sidebar() {
         </button>
       </div>
     </aside>
+    </>
   );
 }

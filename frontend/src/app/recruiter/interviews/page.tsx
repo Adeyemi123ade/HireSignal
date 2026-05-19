@@ -221,7 +221,7 @@ export default function InterviewSchedulingPage() {
               <div className="space-y-1">
                 <h4 className="text-xs font-black text-amber-400 uppercase tracking-widest">Integrity Protocol</h4>
                 <p className="text-[11px] text-[#94A3B8] leading-relaxed">
-                  Live session will be monitored by **HireSignal AI Vigilance** to ensure assessment parity and biometric alignment.
+                  Live session will be monitored by **SkillPass AI Vigilance** to ensure assessment parity and biometric alignment.
                 </p>
               </div>
             </div>

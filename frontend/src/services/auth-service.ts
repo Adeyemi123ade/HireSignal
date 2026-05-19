@@ -24,6 +24,17 @@ export const authService = {
     };
   },
 
+  signInWithOAuth: async (provider: 'google' | 'github') => {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      }
+    });
+    if (error) throw error;
+    return data;
+  },
+
   register: async (data: any) => {
     const { data: authData, error } = await supabase.auth.signUp({
       email: data.email,
@@ -42,7 +53,7 @@ export const authService = {
       id: authData.user!.id,
       email: data.email,
       full_name: data.name,
-      role: 'CANDIDATE'
+      role: data.role || 'CANDIDATE'
     });
 
     return authData;

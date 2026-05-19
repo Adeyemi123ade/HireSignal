@@ -151,7 +151,7 @@ export default function HiringPipelinePage() {
             <div className="h-8 w-8 rounded-lg bg-[#6366f1] flex items-center justify-center text-white">
               <Zap size={20} fill="currentColor" />
             </div>
-            <span className="text-lg font-black tracking-tighter text-white">HIRESIGNAL</span>
+            <span className="text-lg font-black tracking-tighter text-white">SkillPass</span>
           </Link>
           <div className="h-8 w-[1px] bg-white/10" />
           <div className="space-y-0.5">

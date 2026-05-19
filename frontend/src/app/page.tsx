@@ -32,7 +32,7 @@ export default function LandingPage() {
             <Zap size={24} fill="currentColor" />
           </div>
           <span className="text-2xl font-bold tracking-tighter text-white font-sans">
-            HIRESIGNAL
+            SkillPass
           </span>
         </div>
         
@@ -92,7 +92,7 @@ export default function LandingPage() {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#94A3B8] mb-12 max-w-2xl leading-relaxed"
             >
-              HireSignal is the high-trust verification platform where candidates prove their skills through AI-audited assessments, and recruiters find elite talent backed by immutable data.
+              SkillPass is the high-trust verification platform where candidates prove their skills through AI-audited assessments, and recruiters find elite talent backed by immutable data.
             </motion.p>
 
             <motion.div 
@@ -102,13 +102,15 @@ export default function LandingPage() {
               className="flex flex-col sm:flex-row gap-5"
             >
               <Button size="lg" className="h-14 px-10 text-base bg-[#6366f1] hover:bg-[#4f46e5] text-white rounded-full shadow-[0_10px_30px_rgba(99,102,241,0.4)] transition-all hover:scale-105" asChild>
-                <Link href="/dashboard">
-                  Access Talent Pool
+                <Link href="/login?role=recruiter">
+                  For Recruiters
                   <ChevronRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-10 text-base border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-sm">
-                Watch Demo
+              <Button size="lg" variant="outline" className="h-14 px-10 text-base border-white/10 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-sm" asChild>
+                <Link href="/login?role=candidate">
+                  For Candidates
+                </Link>
               </Button>
             </motion.div>
           </div>
@@ -189,7 +191,8 @@ export default function LandingPage() {
             </div>
           </div>
         </motion.div>
-      </main>
+      </section>
+    </main>
 
         {/* AI Insights Section */}
         <section className="py-32 px-6 bg-white/[0.02]">
@@ -257,7 +260,7 @@ export default function LandingPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6366f1] text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]">
                 <Zap size={20} fill="currentColor" />
               </div>
-              <span className="text-xl font-bold tracking-tighter text-white">HIRESIGNAL</span>
+              <span className="text-xl font-bold tracking-tighter text-white">SkillPass</span>
             </div>
             <p className="text-sm text-[#94A3B8] max-w-sm leading-relaxed">
               Establishing the global standard for professional competency and trust in the AI era.
@@ -282,7 +285,7 @@ export default function LandingPage() {
         </div>
         <div className="max-w-7xl mx-auto mt-24 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[11px] text-[#94A3B8] font-medium">
-            © 2024 HireSignal AI. Engineering Trust.
+            © 2024 SkillPass AI. Engineering Trust.
           </p>
           <div className="flex gap-10">
             <Link href="#" className="text-[11px] text-[#94A3B8] hover:text-[#6366f1] transition-colors font-medium">Privacy</Link>

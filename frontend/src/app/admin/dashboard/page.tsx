@@ -25,7 +25,8 @@ import {
   CheckCircle2,
   Fingerprint,
   Cpu,
-  Monitor
+  ArrowUpRight,
+  Sparkles
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -76,7 +77,7 @@ export default function AdminDashboardPage() {
             <div className="h-8 w-8 rounded-lg bg-[#6366f1] flex items-center justify-center text-white">
               <ShieldCheck size={20} fill="currentColor" />
             </div>
-            <span className="text-lg font-black tracking-tighter text-white">HIRESIGNAL ADMIN</span>
+            <span className="text-lg font-black tracking-tighter text-white">SkillPass ADMIN</span>
           </div>
         </div>
 

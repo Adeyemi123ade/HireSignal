@@ -65,7 +65,7 @@ export default function CertificatePage() {
                 <Zap size={48} fill="currentColor" />
               </div>
               <div className="space-y-2">
-                <div className="text-[10px] font-black uppercase tracking-[0.4em] text-[#6366f1]">HireSignal Verification Engine</div>
+                <div className="text-[10px] font-black uppercase tracking-[0.4em] text-[#6366f1]">SkillPass Verification Engine</div>
                 <h2 className="text-sm font-bold text-[#94A3B8] uppercase tracking-[0.2em]">Professional Technical Credential</h2>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function CertificatePage() {
 
             {/* AI Signature */}
             <div className="absolute top-12 right-12 text-right opacity-20 hidden md:block">
-              <div className="text-[40px] font-serif italic text-white/50 leading-none">HireSignal AI</div>
+              <div className="text-[40px] font-serif italic text-white/50 leading-none">SkillPass AI</div>
               <div className="text-[10px] font-bold text-white/50 uppercase tracking-[0.5em] mt-2">Verification Authority</div>
             </div>
           </motion.div>

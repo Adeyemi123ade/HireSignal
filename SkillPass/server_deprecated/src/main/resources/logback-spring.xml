@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         HireSignal — Logback Configuration
+         Active profile controls output format (console vs. JSON file).
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <springProperty scope="context" name="appName"     source="spring.application.name" defaultValue="hiresignal"/>
+    <springProperty scope="context" name="activeProfile" source="spring.profiles.active" defaultValue="dev"/>
+
+    <!-- ── Appenders ─────────────────────────────────────────────────── -->
+
+    <!-- Console: Human-readable colored output for local development -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint}
+                %clr(%5p)
+                %clr(${PID:- }){magenta}
+                %clr(---){faint}
+                %clr([%15.15t]){faint}
+                %clr([%X{correlationId:--}]){yellow}
+                %clr(%-40.40logger{39}){cyan}
+                %clr(:){faint}
+                %m%n%wEx
+            </pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- File: Structured output for log aggregation -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/hiresignal.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{correlationId:--}] %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/hiresignal.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>100MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>3GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Async wrapper to prevent I/O from blocking request threads -->
+    <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <appender-ref ref="FILE"/>
+    </appender>
+
+    <!-- ── Logger Configuration ───────────────────────────────────────── -->
+
+    <!-- HireSignal application code -->
+    <logger name="com.hiresignal" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="ASYNC_FILE"/>
+    </logger>
+
+    <!-- SQL — only visible in dev -->
+    <springProfile name="dev">
+        <logger name="org.hibernate.SQL" level="DEBUG" additivity="false">
+            <appender-ref ref="CONSOLE"/>
+        </logger>
+        <logger name="org.hibernate.type.descriptor.sql" level="TRACE" additivity="false">
+            <appender-ref ref="CONSOLE"/>
+        </logger>
+    </springProfile>
+
+    <!-- Spring Security — reduce noise -->
+    <logger name="org.springframework.security" level="INFO"/>
+    <!-- Flyway -->
+    <logger name="org.flywaydb" level="INFO"/>
+    <!-- Redis -->
+    <logger name="io.lettuce" level="WARN"/>
+    <logger name="org.springframework.data.redis" level="INFO"/>
+    <!-- Web -->
+    <logger name="org.springframework.web" level="INFO"/>
+    <!-- Actuator -->
+    <logger name="org.springframework.boot.actuate" level="WARN"/>
+
+    <!-- ── Root ──────────────────────────────────────────────────────── -->
+
+    <!-- dev/test: console only -->
+    <springProfile name="dev,test">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+
+    <!-- prod: file only (structured) -->
+    <springProfile name="prod">
+        <root level="WARN">
+            <appender-ref ref="ASYNC_FILE"/>
+        </root>
+        <logger name="com.hiresignal" level="INFO">
+            <appender-ref ref="ASYNC_FILE"/>
+        </logger>
+    </springProfile>
+
+</configuration>

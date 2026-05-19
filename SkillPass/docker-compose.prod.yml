@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hiresignal-db-prod
+    restart: always
+    environment:
+      POSTGRES_DB: hiresignal
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - hiresignal-network
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: hiresignal-redis-prod
+    restart: always
+    command: redis-server --save 60 1 --loglevel warning
+    networks:
+      - hiresignal-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: hiresignal-api-prod
+    restart: always
+    depends_on:
+      - db
+      - redis
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/hiresignal
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
+    ports:
+      - "8080:8080"
+    networks:
+      - hiresignal-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hiresignal-frontend-prod
+    restart: always
+    depends_on:
+      - server
+    environment:
+      NEXT_PUBLIC_API_URL: https://api.hiresignal.com/api
+    ports:
+      - "3000:3000"
+    networks:
+      - hiresignal-network
+
+networks:
+  hiresignal-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

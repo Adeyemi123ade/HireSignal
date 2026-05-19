@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import DashboardLayout from "@/components/layout/dashboard-layout";
 import { 
   Card, 
@@ -18,14 +19,16 @@ import {
   Clock, 
   ChevronRight,
   Target,
-  BarChart3,
+  Network,
   Search,
   Bell,
   Activity,
   Award,
-  ExternalLink
+  ExternalLink,
+  ArrowRight
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 import { useQuery } from "@tanstack/react-query";
 import { candidateService } from "@/services/candidate-service";
@@ -81,15 +84,20 @@ export default function DashboardPage() {
 
         {/* Welcome Header */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight text-white mb-2">Welcome back, {user?.name || "Sultan"}.</h1>
-            <p className="text-[#94A3B8] text-lg">
-              Your competency score is in the <span className="text-[#6366f1] font-black">top {100 - (stats.competencyPercentile || 95)}%</span> for your core roles.
+          <div className="space-y-1">
+            <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white capitalize">
+              Welcome back, {stats.full_name?.split(' ')[0] || user?.user_metadata?.full_name?.split(' ')[0] || "User"}
+            </h1>
+            <p className="text-[#94A3B8] text-sm font-medium">
+              Your Trust Score is <span className="text-[#6366f1] font-black">{stats.trust_score?.toFixed(1) || "0.0"}</span> — You are in the <span className="text-[#6366f1] font-black">top {100 - (stats.competencyPercentile || 85)}%</span> of candidates.
             </p>
           </div>
-          <Button className="bg-[#6366f1] hover:bg-[#4f46e5] text-white px-8 h-12 rounded-xl shadow-lg shadow-indigo-500/20 font-bold">
-            New Assessment
-          </Button>
+          <Link href="/assessments" className="w-full md:w-auto">
+            <Button className="bg-[#6366f1] hover:bg-[#4f46e5] text-white px-8 h-12 rounded-2xl shadow-lg shadow-indigo-500/20 font-bold group w-full">
+              New Assessment
+              <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
         </div>
 
         {/* Primary Stats Grid */}
@@ -110,12 +118,12 @@ export default function DashboardPage() {
               <ShieldCheck size={48} className="text-[#10b981]" />
             </div>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-xs font-bold uppercase tracking-widest text-[#94A3B8]">Platinum Verified</CardTitle>
-              <div className={cn("h-2 w-2 rounded-full", stats.verified ? "bg-[#10b981] shadow-[0_0_8px_#10b981]" : "bg-amber-500")} />
+              <CardTitle className="text-xs font-bold uppercase tracking-widest text-[#94A3B8]">Identity Status</CardTitle>
+              <div className={`h-2 w-2 rounded-full ${stats.identity_verified ? "bg-[#10b981] shadow-[0_0_8px_#10b981]" : "bg-amber-500"}`} />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-black text-white">{stats.verified ? "Verified" : "Pending"}</div>
-              <p className="text-[10px] text-[#94A3B8] uppercase font-bold tracking-wider mt-1">Identity & Skills Cross-Validated</p>
+              <div className="text-3xl font-black text-white">{stats.identity_verified ? "Platinum" : "Basic"}</div>
+              <p className="text-[10px] text-[#94A3B8] uppercase font-bold tracking-wider mt-1">{stats.identity_verified ? "Full Identity Verified" : "Verification Required"}</p>
             </CardContent>
           </Card>
 
@@ -158,7 +166,7 @@ export default function DashboardPage() {
             <CardContent className="h-[400px] flex items-center justify-center bg-white/[0.01]">
               <div className="flex flex-col items-center gap-6 text-[#94A3B8]/30">
                 <div className="relative">
-                  <BarChart3 size={120} className="animate-pulse" />
+                  <Network size={120} className="animate-pulse" />
                   <div className="absolute inset-0 bg-indigo-500/10 blur-3xl rounded-full" />
                 </div>
                 <p className="text-sm font-bold tracking-[0.2em] uppercase">Visualizing Competency Network...</p>

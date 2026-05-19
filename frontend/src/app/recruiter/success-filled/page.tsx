@@ -136,7 +136,7 @@ export default function RecruiterSuccessPage() {
         <div className="flex items-center justify-center gap-8 py-8 border-t border-white/5">
           <div className="flex items-center gap-3">
             <BarChart3 size={20} className="text-[#6366f1]" />
-            <span className="text-sm text-[#94A3B8]">HireSignal ROI: <span className="text-white font-bold">$12,400 saved</span> in recruitment costs.</span>
+            <span className="text-sm text-[#94A3B8]">SkillPass ROI: <span className="text-white font-bold">$12,400 saved</span> in recruitment costs.</span>
           </div>
           <div className="h-4 w-[1px] bg-white/10" />
           <div className="flex items-center gap-3">

@@ -35,7 +35,14 @@ export function useAuth() {
     mutationFn: authService.login,
     onSuccess: (response) => {
       queryClient.setQueryData(["currentUser"], response.user);
-      router.push("/dashboard");
+      const role = response.user.role;
+      if (role === 'RECRUITER') {
+        router.push("/recruiter/dashboard");
+      } else if (role === 'ADMIN') {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
     },
   });
 
@@ -46,10 +53,15 @@ export function useAuth() {
     },
   });
 
+  const loginWithOAuthMutation = useMutation({
+    mutationFn: (provider: 'google' | 'github') => authService.signInWithOAuth(provider),
+  });
+
   const logoutMutation = useMutation({
     mutationFn: authService.logout,
     onSuccess: () => {
       queryClient.setQueryData(["currentUser"], null);
+      router.push("/login");
     },
   });
 
@@ -58,6 +70,7 @@ export function useAuth() {
     isLoading,
     isError,
     login: loginMutation.mutate,
+    loginWithOAuth: loginWithOAuthMutation.mutate,
     register: registerMutation.mutate,
     logout: logoutMutation.mutate,
     isLoggingIn: loginMutation.isPending,
